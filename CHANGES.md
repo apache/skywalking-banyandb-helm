@@ -7,6 +7,8 @@ Release Notes.
 
 #### Features
 
+- Add an `env` list to the lifecycle sidecar, the backup sidecar and the restore init container.
+
 - Support Canopy SSO (OIDC/OAuth2) and break-glass with a mounted
   `canopy.auth.config` document and Secret-backed environment variables via
   `canopy.envFromSecret`. Auth config changes trigger a Canopy rollout.
@@ -55,7 +57,6 @@ Release Notes.
 - Validate generated resource names (StatefulSets, Services, Secrets,
   Deployments) at install/upgrade time to avoid exceeding Kubernetes' 63-byte
   label limit, failing fast with a clear error instead of at apply time.
-- Add an `env` list to the lifecycle sidecar, the backup sidecar and the restore init container.
 
 0.6.0
 -----------------
