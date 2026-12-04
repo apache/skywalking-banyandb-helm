@@ -14,6 +14,7 @@ chart/NOTICE
 *.tgz.asc
 *.tgz.sha512
 build/
+bin/
 .claude
 CLAUDE.md
 .cursor
