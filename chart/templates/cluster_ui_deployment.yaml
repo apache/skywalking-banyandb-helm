@@ -50,7 +50,7 @@ spec:
           env:
             {{- range $env := .Values.cluster.ui.standalone.env }}
             - name: {{ $env.name }}
-              value: {{ $env.value }}
+              value: {{ $env.value | quote }}
             {{- end }}
             {{- if .Values.cluster.ui.standalone.tls }}
             {{- if .Values.cluster.ui.standalone.tls.httpSecretName }}
@@ -161,7 +161,7 @@ spec:
         {{- range $toleration := .Values.cluster.ui.standalone.tolerations }}
         - key: {{ $toleration.key }}
           operator: {{ $toleration.operator }}
-          value: {{ $toleration.value }}
+          value: {{ $toleration.value | quote }}
           effect: {{ $toleration.effect }}
         {{- end }}
       {{- end }}
@@ -169,7 +169,7 @@ spec:
       {{- if .Values.cluster.ui.standalone.nodeSelector }}
       nodeSelector:
         {{- range $selector := .Values.cluster.ui.standalone.nodeSelector }}
-        {{ $selector.key }}: {{ $selector.value }}
+        {{ $selector.key }}: {{ $selector.value | quote }}
         {{- end }}
       {{- end }}
 
