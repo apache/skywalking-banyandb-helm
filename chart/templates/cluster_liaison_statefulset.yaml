@@ -155,7 +155,7 @@ spec:
             {{- end }}
             {{- range $env := .Values.cluster.liaison.env }}
             - name: {{ $env.name }}
-              value: {{ $env.value }}
+              value: {{ $env.value | quote }}
             {{- end }}
             {{- if .Values.cluster.fodc.enabled }}
             - name: BYDB_PANIC_DIAGNOSTICS_ENABLED
@@ -333,7 +333,7 @@ spec:
                   fieldPath: metadata.namespace
             {{- range $env := .Values.cluster.fodc.agent.env }}
             - name: {{ $env.name }}
-              value: {{ $env.value }}
+              value: {{ $env.value | quote }}
             {{- end }}
           ports:
             - name: fodc-agent-http
@@ -422,7 +422,7 @@ spec:
         {{- range $toleration := .Values.cluster.liaison.tolerations }}
         - key: {{ $toleration.key }}
           operator: {{ $toleration.operator }}
-          value: {{ $toleration.value }}
+          value: {{ $toleration.value | quote }}
           effect: {{ $toleration.effect }}
         {{- end }}
       {{- end }}
@@ -430,7 +430,7 @@ spec:
       {{- if .Values.cluster.liaison.nodeSelector }}
       nodeSelector:
         {{- range $selector := .Values.cluster.liaison.nodeSelector }}
-        {{ $selector.key }}: {{ $selector.value }}
+        {{ $selector.key }}: {{ $selector.value | quote }}
         {{- end }}
       {{- end }}
 

@@ -126,7 +126,7 @@ spec:
             {{- end }}
             {{- range $env := .Values.standalone.env }}
             - name: {{ $env.name }}
-              value: {{ $env.value }}
+              value: {{ $env.value | quote }}
             {{- end }}
             {{- if and .Values.cluster.enabled .Values.cluster.fodc.enabled }}
             - name: BYDB_PANIC_DIAGNOSTICS_ENABLED
@@ -287,7 +287,7 @@ spec:
                   fieldPath: metadata.namespace
             {{- range $env := .Values.cluster.fodc.agent.env }}
             - name: {{ $env.name }}
-              value: {{ $env.value }}
+              value: {{ $env.value | quote }}
             {{- end }}
           ports:
             - name: fodc-agent-http
@@ -353,7 +353,7 @@ spec:
         {{- range $toleration := .Values.standalone.tolerations }}
         - key: {{ $toleration.key }}
           operator: {{ $toleration.operator }}
-          value: {{ $toleration.value }}
+          value: {{ $toleration.value | quote }}
           effect: {{ $toleration.effect }}
         {{- end }}
       {{- end }}
@@ -361,7 +361,7 @@ spec:
       {{- if .Values.standalone.nodeSelector }}
       nodeSelector:
         {{- range $selector := .Values.standalone.nodeSelector }}
-        {{ $selector.key }}: {{ $selector.value }}
+        {{ $selector.key }}: {{ $selector.value | quote }}
         {{- end }}
       {{- end }}
 
@@ -379,7 +379,7 @@ spec:
                       operator: {{ $matchExpression.operator }}
                       values:
                         {{- range $v := $matchExpression.values }}
-                        - {{ $v }}
+                        - {{ $v | quote }}
                         {{- end }}
               {{- end }}
             {{- end }}
@@ -392,12 +392,12 @@ spec:
             - topologyKey: {{ $term.topologyKey }}
               namespaces:
                 {{- range $ns := $term.namespaces }}
-                - {{ $ns }}
+                - {{ $ns | quote }}
                 {{- end }}
               labelSelector:
                 matchLabels:
                   {{- range $label := $term.labelSelector.matchLabels }}
-                  {{ $label.key }}: {{ $label.value }}
+                  {{ $label.key }}: {{ $label.value | quote }}
                   {{- end }}
             {{- end }}
         {{- end }}

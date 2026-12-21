@@ -124,6 +124,10 @@ jobs:
           export PATH=/tmp/skywalking-infra-e2e/bin:$PATH
           python3 -m pip install PyYAML==6.0.3
           python3 test/helm/test-canopy-auth.py
+      - name: Verify env, toleration, nodeSelector and affinity values render as strings
+        run: |
+          export PATH=/tmp/skywalking-infra-e2e/bin:$PATH
+          python3 test/helm/test-string-values.py
 
   build:
     runs-on: ubuntu-latest

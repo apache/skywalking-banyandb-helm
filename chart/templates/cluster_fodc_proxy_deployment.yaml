@@ -125,7 +125,7 @@ spec:
         {{- range $toleration := .Values.cluster.fodc.proxy.tolerations }}
         - key: {{ $toleration.key }}
           operator: {{ $toleration.operator }}
-          value: {{ $toleration.value }}
+          value: {{ $toleration.value | quote }}
           effect: {{ $toleration.effect }}
         {{- end }}
       {{- end }}
@@ -133,7 +133,7 @@ spec:
       {{- if .Values.cluster.fodc.proxy.nodeSelector }}
       nodeSelector:
         {{- range $selector := .Values.cluster.fodc.proxy.nodeSelector }}
-        {{ $selector.key }}: {{ $selector.value }}
+        {{ $selector.key }}: {{ $selector.value | quote }}
         {{- end }}
       {{- end }}
 

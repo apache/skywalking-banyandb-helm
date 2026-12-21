@@ -28,6 +28,12 @@ Release Notes.
   for key": a role that sets no `env` of its own inherited `cluster.data.nodeTemplate.env` and then got it a
   second time. The data container now merges `nodeTemplate.env` and the role's `env` by name; a role value
   overrides the template value of the same name.
+- Render every `env`, `tolerations`, `nodeSelector` and standalone `affinity` value as a string. The env of
+  the liaison, standalone, UI and FODC agent containers, the tolerations and nodeSelector of the liaison,
+  data, standalone, UI and FODC proxy pods, and the standalone affinity's match values, namespaces and
+  labels were printed bare, so a value such as `"true"` or `"3"` reached the API server as a boolean or a
+  number and the install failed: `expected string` with server-side apply (Helm 4), `cannot unmarshal bool`
+  with client-side apply.
 
 0.7.0
 -----------------
