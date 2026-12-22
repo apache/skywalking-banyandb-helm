@@ -20,6 +20,16 @@ VERSION = $(shell cat ${CHART_DIR}/Chart.yaml | grep '^version: ' | awk '{print 
 CHART_NAME = $(shell cat ${CHART_DIR}/Chart.yaml | grep '^name: ' | awk '{print $$2}')
 
 RELEASE_SRC = ${CHART_NAME}-${VERSION}-src
+LICENSE_EYE_VERSION ?= 55373684d1b70e5f8fd9fc8ec114a89ad11a56a3
+LICENSE_EYE ?= $(CURDIR)/bin/license-eye
+
+$(LICENSE_EYE):
+	@mkdir -p $(dir $(LICENSE_EYE))
+	GOBIN=$(dir $(LICENSE_EYE)) go install github.com/apache/skywalking-eyes/cmd/license-eye@$(LICENSE_EYE_VERSION)
+
+.PHONY: license-check
+license-check: $(LICENSE_EYE)
+	$(LICENSE_EYE) header check
 
 prepare:
 	cp -R NOTICE ${CHART_DIR}/NOTICE
